@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">Detail Produk - Greeve</title>
+    <meta name="description" id="pageDesc" content="Detail produk Greeve.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        slate: { 900: '#111827', 800: '#1F2937', 200: '#E2E8F0' },
+                        emerald: { 500: '#10B981' },
+                        orange: { 500: '#F97316' }
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        body { background-color: #111827; color: #E2E8F0; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        .nav-link { position: relative; transition: color 0.3s ease; }
+        .nav-link::after { content: ''; position: absolute; width: 100%; transform: scaleX(0); height: 2px; bottom: -4px; left: 0; background-color: #F97316; transform-origin: center; transition: transform 0.3s ease-out; }
+        .nav-link:hover { color: #F97316; }
+        .nav-link:hover::after { transform: scaleX(1); }
+        .zoom-container { overflow: hidden; position: relative; border-radius: 1rem; cursor: zoom-in; }
+        .zoom-image { transition: transform 0.3s ease; width: 100%; height: 100%; object-fit: cover; }
+        .zoom-container:hover .zoom-image { transform: scale(1.5); }
+    </style>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="antialiased selection:bg-emerald-500 selection:text-white pt-24 pb-20">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full top-0 z-50 bg-slate-900/80 backdrop-blur-md border-b border-slate-800 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="index.html" class="flex-shrink-0 flex items-center gap-2 cursor-pointer">
+                    <i data-lucide="leaf" class="text-emerald-500 w-8 h-8"></i>
+                    <span class="font-bold text-2xl text-emerald-500 tracking-tight">Greeve</span>
+                </a>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="index.html" class="nav-link text-slate-200 font-medium">Beranda</a>
+                    <a href="index.html#produk" class="nav-link text-slate-200 font-medium">Produk</a>
+                    <a href="index.html#tentang" class="nav-link text-slate-200 font-medium">Tentang</a>
+                    <button id="adminLoginBtn" class="text-slate-500 hover:text-emerald-500 transition-colors ml-4" title="Admin Mode">
+                        <i data-lucide="lock" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button class="text-slate-200 hover:text-emerald-500 transition-colors">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4 mb-8">
+        <nav class="flex text-slate-400 text-sm" aria-label="Breadcrumb">
+            <ol class="inline-flex items-center space-x-1 md:space-x-3">
+                <li class="inline-flex items-center">
+                    <a href="index.html" class="hover:text-emerald-500 transition-colors flex items-center gap-1">
+                        <i data-lucide="home" class="w-4 h-4"></i> Beranda
+                    </a>
+                </li>
+                <li>
+                    <div class="flex items-center">
+                        <i data-lucide="chevron-right" class="w-4 h-4 mx-1"></i>
+                        <a href="index.html#produk" class="hover:text-emerald-500 transition-colors">Koleksi</a>
+                    </div>
+                </li>
+                <li aria-current="page">
+                    <div class="flex items-center">
+                        <i data-lucide="chevron-right" class="w-4 h-4 mx-1"></i>
+                        <span id="breadcrumbName" class="text-slate-200 font-medium">Detail Produk</span>
+                    </div>
+                </li>
+            </ol>
+        </nav>
+    </div>
+
+    <!-- Product Detail Section -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
+            
+            <!-- Left Side: Image -->
+            <div class="flex flex-col gap-4">
+                <!-- Image container with admin overlay -->
+                <div class="relative group/imgwrap">
+                    <div class="zoom-container aspect-square bg-slate-800 border border-slate-700/50 shadow-2xl" id="zoomBox">
+                        <img src="" alt="" class="zoom-image" id="mainImage">
+                    </div>
+
+                    <!-- Admin photo change overlay (visible only in admin mode) -->
+                    <div class="admin-control hidden absolute inset-0 rounded-[1rem] bg-black/50 opacity-0 group-hover/imgwrap:opacity-100 transition-opacity duration-200 flex flex-col items-center justify-center gap-3 cursor-pointer"
+                         onclick="document.getElementById('productImageUpload').click()">
+                        <div class="w-14 h-14 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center border-2 border-white/40">
+                            <i data-lucide="camera" class="w-7 h-7 text-white"></i>
+                        </div>
+                        <span class="text-white font-semibold text-sm bg-black/40 px-3 py-1 rounded-full backdrop-blur-sm">Ganti Foto</span>
+                    </div>
+
+                    <!-- Hidden file input for image upload -->
+                    <input type="file" id="productImageUpload" accept="image/*" class="hidden">
+                </div>
+
+                <div class="grid grid-cols-4 sm:grid-cols-5 gap-3" id="thumbContainer">
+                    <!-- Thumbnails dynamically rendered here -->
+                </div>
+                <!-- Hidden file input for adding gallery photos -->
+                <input type="file" id="galleryImageUpload" accept="image/*" class="hidden">
+            </div>
+
+            <!-- Right Side: Details -->
+            <div class="flex flex-col">
+                <div id="labelBadge" class="hidden inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-500 mb-4 font-medium text-xs w-max">
+                    <i data-lucide="flame" class="w-3 h-3"></i> <span id="labelText">Best Seller</span>
+                </div>
+                
+                <h1 id="productName" class="text-3xl md:text-4xl font-bold text-white mb-4 leading-tight">Memuat...</h1>
+                
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="flex items-center text-orange-500" id="productAvgStars">
+                        <i data-lucide="star" class="w-5 h-5"></i>
+                        <i data-lucide="star" class="w-5 h-5"></i>
+                        <i data-lucide="star" class="w-5 h-5"></i>
+                        <i data-lucide="star" class="w-5 h-5"></i>
+                        <i data-lucide="star" class="w-5 h-5"></i>
+                        <span class="ml-2 font-medium text-slate-300" id="avgRatingDisplay">0.0 (0 Ulasan)</span>
+                    </div>
+                </div>
+
+                <div class="mb-8">
+                    <span id="productPrice" class="text-4xl md:text-5xl font-extrabold text-emerald-500 tracking-tight">Rp 0</span>
+                    <span class="text-slate-400 ml-2">/ bibit</span>
+                </div>
+                <div class="bg-slate-800/50 rounded-2xl p-6 border border-slate-700/50 mb-8">
+                    <h3 class="text-lg font-semibold text-white mb-3 flex items-center gap-2">
+                        <i data-lucide="info" class="w-5 h-5 text-emerald-500"></i> Informasi Produk
+                    </h3>
+                    <p id="productDesc" class="text-slate-300 leading-relaxed mb-4">-</p>
+                    <ul id="productFeatures" class="space-y-3"></ul>
+                </div>
+
+                <!-- WhatsApp CTA Button -->
+                <div class="mt-auto pt-4">
+                    <a id="waBtn" href="#" target="_blank" rel="noopener noreferrer"
+                       class="w-full flex items-center justify-center gap-3 px-8 py-4 bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-lg rounded-xl transition-all duration-300 transform hover:-translate-y-1 hover:shadow-[0_10px_20px_rgba(16,185,129,0.3)]">
+                        <i data-lucide="message-circle" class="w-6 h-6"></i>
+                        Pesan via WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Reviews Section -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 mb-24 border-t border-slate-800 pt-16">
+        <h2 class="text-2xl font-bold text-white mb-8">Ulasan Produk</h2>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+            <!-- Review Form -->
+            <div class="lg:col-span-1">
+                <div class="bg-slate-900 rounded-2xl p-6 border border-slate-800">
+                    <h3 class="text-lg font-bold text-white mb-4">Tulis Ulasan</h3>
+                    <form id="productReviewForm" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-1">Nama</label>
+                            <input type="text" id="rName" required class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-2 text-white focus:outline-none focus:border-emerald-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-1">Rating</label>
+                            <div class="flex items-center gap-1" id="rStarRating">
+                                <i data-lucide="star" class="w-6 h-6 text-slate-600 cursor-pointer transition-colors hover:text-orange-500 r-star-btn" data-rating="1"></i>
+                                <i data-lucide="star" class="w-6 h-6 text-slate-600 cursor-pointer transition-colors hover:text-orange-500 r-star-btn" data-rating="2"></i>
+                                <i data-lucide="star" class="w-6 h-6 text-slate-600 cursor-pointer transition-colors hover:text-orange-500 r-star-btn" data-rating="3"></i>
+                                <i data-lucide="star" class="w-6 h-6 text-slate-600 cursor-pointer transition-colors hover:text-orange-500 r-star-btn" data-rating="4"></i>
+                                <i data-lucide="star" class="w-6 h-6 text-slate-600 cursor-pointer transition-colors hover:text-orange-500 r-star-btn" data-rating="5"></i>
+                            </div>
+                            <input type="hidden" id="rRatingValue" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-1">Ulasan</label>
+                            <textarea id="rText" required rows="3" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-2 text-white focus:outline-none focus:border-emerald-500"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3 bg-emerald-500 hover:bg-emerald-400 text-white font-bold rounded-xl transition-colors">Kirim Ulasan</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Review List -->
+            <div class="lg:col-span-2">
+                <div id="reviewsList" class="space-y-6">
+                    <p id="noReviewsMsg" class="text-slate-400 italic">Belum ada ulasan untuk produk ini. Jadilah yang pertama!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="js/product.js"></script>
+</body>
+</html>

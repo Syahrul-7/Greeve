@@ -1,0 +1,308 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Greeve - Kurasi Bibit Unggul</title>
+    <meta name="description" content="Dapatkan Kurasi Bibit Unggul yang Pasti Berhasil di Tanganmu.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        slate: {
+                            900: '#111827',
+                            800: '#1F2937',
+                            200: '#E2E8F0',
+                        },
+                        emerald: {
+                            500: '#10B981',
+                        },
+                        orange: {
+                            500: '#F97316',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        
+        body {
+            background-color: #111827;
+            color: #E2E8F0;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            transform: scaleX(0);
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #F97316;
+            transform-origin: center;
+            transition: transform 0.3s ease-out;
+        }
+
+        .nav-link:hover {
+            color: #F97316;
+        }
+
+        .nav-link:hover::after {
+            transform: scaleX(1);
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        .hero-bg-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(16,185,129,0.15) 0%, rgba(17,24,39,0) 70%);
+            top: -200px;
+            right: -200px;
+            z-index: -1;
+            border-radius: 50%;
+        }
+    </style>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/framer-motion@10.16.4/dist/framer-motion.js"></script>
+</head>
+<body class="antialiased selection:bg-emerald-500 selection:text-white">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full top-0 z-50 bg-slate-900/80 backdrop-blur-md border-b border-slate-800 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer">
+                    <i data-lucide="leaf" class="text-emerald-500 w-8 h-8"></i>
+                    <span class="font-bold text-2xl text-emerald-500 tracking-tight">Greeve</span>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="index.html" class="nav-link text-slate-200 font-medium">Beranda</a>
+                    <a href="#produk" class="nav-link text-slate-200 font-medium">Produk</a>
+                    <a href="#tentang" class="nav-link text-slate-200 font-medium">Tentang</a>
+                    <button id="adminLoginBtn" class="text-slate-500 hover:text-emerald-500 transition-colors ml-4" title="Admin Mode">
+                        <i data-lucide="lock" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button class="text-slate-200 hover:text-emerald-500 transition-colors">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <div class="hero-bg-glow"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-4xl mx-auto slide-up-element opacity-0 translate-y-8">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 mb-8 font-medium text-sm">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    Solusi Tanam Pintar
+                </div>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white tracking-tight mb-8 leading-tight">
+                    Bosan Bibit Tak Kunjung Tumbuh? Dapatkan Kurasi Bibit Unggul yang <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-emerald-600">Pasti Berhasil</span> di Tanganmu.
+                </h1>
+                <p class="text-lg md:text-xl text-slate-200 mb-10 max-w-2xl mx-auto leading-relaxed">
+                    Kami membantu Anda memilih bibit terbaik berdasarkan iklim dan lokasi Anda. Tanaman sehat dimulai dari pilihan yang tepat.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="#produk" class="inline-flex justify-center items-center px-8 py-4 text-base font-bold rounded-xl text-white bg-orange-500 hover:bg-orange-400 hover:shadow-[0_0_20px_rgba(249,115,22,0.4)] transition-all duration-300 transform hover:-translate-y-1">
+                        Lihat Koleksi
+                        <i data-lucide="arrow-right" class="ml-2 w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content (Product Showcase) -->
+    <section id="produk" class="py-20 bg-slate-900 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-end mb-12 fade-in-element opacity-0">
+                <div>
+                    <h2 class="text-3xl font-bold text-white mb-2">Koleksi Terpopuler Hari Ini</h2>
+                    <p class="text-slate-200">Bibit pilihan dan memiliki kualitas premium.</p>
+                </div>
+                <button id="addProductBtn" class="hidden bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2 rounded-lg font-medium flex items-center gap-2 transition-colors shadow-lg">
+                    <i data-lucide="plus" class="w-4 h-4"></i> Tambah Produk
+                </button>
+            </div>
+
+            <!-- Grid System - Rendered by main.js -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8" id="productGrid">
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="tentang" class="py-24 bg-[#0B1120] relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+            <!-- WhatsApp CTA Block -->
+            <div class="relative fade-in-element opacity-0">
+                <!-- Glow background -->
+                <div class="absolute inset-0 rounded-3xl bg-gradient-to-r from-emerald-500/10 via-emerald-400/5 to-orange-500/10 blur-xl pointer-events-none"></div>
+
+                <div class="relative bg-slate-900 border border-emerald-500/30 rounded-3xl p-10 md:p-14 overflow-hidden">
+                    <!-- Decorative circles -->
+                    <div class="absolute -top-16 -right-16 w-64 h-64 bg-emerald-500/5 rounded-full pointer-events-none"></div>
+                    <div class="absolute -bottom-12 -left-12 w-48 h-48 bg-orange-500/5 rounded-full pointer-events-none"></div>
+
+                    <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-10">
+
+                        <!-- Left: Text -->
+                        <div class="text-center md:text-left max-w-xl">
+                            <!-- Live badge -->
+                            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold mb-6">
+                                <span class="relative flex h-2.5 w-2.5">
+                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                                </span>
+                                Kami Online Sekarang
+                            </div>
+
+                            <h3 class="text-3xl md:text-4xl font-extrabold text-white leading-tight mb-4">
+                                Siap Tanam Bibit Unggul? <br>
+                                <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-emerald-600">Chat Langsung Sekarang!</span>
+                            </h3>
+                            <p class="text-slate-300 text-base leading-relaxed mb-8">
+                                Dapatkan rekomendasi bibit terbaik sesuai iklim dan lokasi Anda. Tim kami siap membantu Anda memulai perjalanan berkebun yang sukses.
+                            </p>
+
+                            <!-- Trust stats -->
+                            <div class="flex flex-wrap justify-center md:justify-start gap-6">
+                                <div class="flex items-center gap-2 text-slate-300 text-sm">
+                                    <i data-lucide="clock" class="w-4 h-4 text-emerald-400 flex-shrink-0"></i>
+                                    Fast respon
+                                </div>
+                                <div class="flex items-center gap-2 text-slate-300 text-sm">
+                                    <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400 flex-shrink-0"></i>
+                                    Update lokasi pengiriman
+                                </div>
+                                <div class="flex items-center gap-2 text-slate-300 text-sm">
+                                    <i data-lucide="package-check" class="w-4 h-4 text-emerald-400 flex-shrink-0"></i>
+                                    Pengiriman Aman
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right: Button -->
+                        <div class="flex-shrink-0 w-full md:w-auto flex flex-col items-center gap-4">
+                            <a id="homepageWaBtn"
+                            href="https://wa.me/6285678901234?text=Halo%20Greeve!%20Saya%20tertarik%20dengan%20bibit%20unggul%20dari%20Greeve.%20Boleh%20saya%20tahu%20lebih%20lanjut%3F"
+                            target="_blank" rel="noopener noreferrer"
+                            class="group w-full md:w-auto inline-flex items-center justify-center gap-3 px-10 py-5 bg-[#25D366] hover:bg-[#20b558] text-white font-bold text-lg rounded-2xl shadow-[0_8px_30px_rgba(37,211,102,0.35)] hover:shadow-[0_12px_40px_rgba(37,211,102,0.55)] transition-all duration-300 transform hover:-translate-y-1">
+                                <!-- WhatsApp SVG icon -->
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                                </svg>
+                                Pesan via WhatsApp
+                            </a>
+                            <p class="text-slate-500 text-xs">Gratis konsultasi · Tanpa biaya tambahan</p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="bg-slate-900 border-t border-slate-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="flex justify-center items-center gap-2 mb-4">
+                <i data-lucide="leaf" class="text-emerald-500 w-6 h-6"></i>
+                <span class="font-bold text-xl text-emerald-500">Greeve</span>
+            </div>
+            <p class="text-slate-400">© 2026 Greeve. Hak Cipta Dilindungi.</p>
+        </div>
+    </footer>
+
+    <!-- Product Admin Modal -->
+    <div id="productModal" class="fixed inset-0 z-[100] bg-slate-900/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-slate-800 p-8 rounded-2xl border border-emerald-500/30 w-full max-w-lg mx-4 max-h-[90vh] overflow-y-auto">
+            <h3 id="modalTitle" class="text-2xl font-bold text-white mb-6">Tambah Produk</h3>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-slate-300 mb-1">Nama Produk</label>
+                    <input type="text" id="pName" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-emerald-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-300 mb-1">Harga (contoh: Rp 45.000)</label>
+                    <input type="text" id="pPrice" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-emerald-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-300 mb-1">Foto Produk</label>
+                    <!-- Preview Area -->
+                    <div id="imagePreviewBox" class="w-full aspect-video bg-slate-900 rounded-lg border-2 border-dashed border-slate-600 mb-2 flex items-center justify-center overflow-hidden cursor-pointer hover:border-emerald-500 transition-colors" onclick="document.getElementById('pImageFile').click()">
+                        <img id="imagePreview" src="" alt="" class="hidden w-full h-full object-cover rounded-lg">
+                        <div id="imagePreviewPlaceholder" class="text-center text-slate-400 pointer-events-none">
+                            <i data-lucide="image-plus" class="w-10 h-10 mx-auto mb-2 text-slate-500"></i>
+                            <p class="text-sm">Klik untuk pilih foto dari laptop</p>
+                            <p class="text-xs text-slate-500 mt-1">JPG, PNG, WEBP (maks. 2MB)</p>
+                        </div>
+                    </div>
+                    <input type="file" id="pImageFile" accept="image/*" class="hidden">
+                    <!-- Hidden field stores current img (base64 or asset path) -->
+                    <input type="hidden" id="pImage">
+                    <p id="imageFileName" class="text-xs text-slate-400 mt-1 truncate"></p>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-300 mb-1">Label Produk</label>
+                    <select id="pLabel" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-emerald-500">
+                        <option value="none">Tidak Ada</option>
+                        <option value="bestseller">Best Seller</option>
+                        <option value="baru">Baru</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-300 mb-1">Deskripsi Produk</label>
+                    <textarea id="pDesc" rows="4" placeholder="Tuliskan deskripsi lengkap produk..." class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-emerald-500 resize-none"></textarea>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-300 mb-1">Keunggulan Produk</label>
+                    <p class="text-xs text-slate-400 mb-2">Tulis setiap keunggulan dipisahkan dengan baris baru (Enter)</p>
+                    <textarea id="pFeatures" rows="5" placeholder="Contoh:&#10;Tumbuh cepat dalam 7 hari&#10;Cocok untuk iklim tropis&#10;Daya tahan layu sangat baik" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-emerald-500 resize-none"></textarea>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-300 mb-1">Nomor WhatsApp (contoh: 6281234567890)</label>
+                    <input type="text" id="pWhatsapp" placeholder="6281234567890" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-emerald-500">
+                </div>
+            </div>
+            <div class="flex justify-end gap-3 mt-8">
+                <button onclick="closeProductModal()" class="px-4 py-2 rounded-lg text-slate-300 hover:text-white transition-colors">Batal</button>
+                <button id="saveProductBtn" class="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-white font-medium transition-colors">Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+</body>
+</html>
